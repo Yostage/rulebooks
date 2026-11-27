@@ -1,0 +1,9 @@
+{
+  "paper_sample": { "page": 5, "at": [300, 120] },
+  "crops": [
+    { "page": 5, "xref": 906, "name": "challenger" },
+    { "page": 5, "xref": 909, "name": "defender" },
+    { "page": 7, "xref": 1003, "name": "power" },
+    { "page": 4, "xref": 748, "name": "influence" }
+  ]
+}

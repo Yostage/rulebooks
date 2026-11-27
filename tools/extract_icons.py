@@ -22,11 +22,20 @@ crops.json is a list of crop specs (see tools/crops/*.json for examples):
 - minspeck  connected components smaller than this many pixels are removed
             (kills paper-texture speckles; raise it if stray art bits survive)
 
+Embedded-image mode: a crop with "xref" instead of "rect" pulls that raster image
+object straight out of the PDF, using its soft mask (SMask) as the alpha channel,
+then trims to the opaque bbox. Use it when an icon is a separate masked image laid
+over other art, where keying the paper can't isolate it:
+    {"page": 5, "xref": 906, "name": "challenger"}
+Find xrefs with page.get_images(full=True) + page.get_image_bbox(img). ("page" is
+documentation only in this mode; xrefs are file-wide.)
+
 The paper color is sampled from "paper_sample": {"page": N, "at": [x, y]} in the
 JSON root object form: {"paper_sample": {...}, "crops": [...]}. A bare list is
 also accepted; then the paper color defaults from the first crop's page corner
 region average — prefer specifying paper_sample explicitly.
 """
+import io
 import json
 import os
 import sys
@@ -65,6 +74,20 @@ def despeckle(img, min_px):
                     px[x, y] = (r, g, b, 0)
 
 
+def extract_embedded(doc, xref):
+    """Return an RGBA Pillow image for an embedded image xref, SMask as alpha."""
+    info = doc.extract_image(xref)
+    img = Image.open(io.BytesIO(info["image"])).convert("RGB")
+    smask = info.get("smask") or 0
+    if smask:
+        mask = Image.open(io.BytesIO(doc.extract_image(smask)["image"])).convert("L")
+        img = img.convert("RGBA")
+        img.putalpha(mask.resize(img.size))
+    else:
+        img = img.convert("RGBA")
+    return img
+
+
 def main():
     if len(sys.argv) != 4:
         sys.exit(__doc__)
@@ -88,6 +111,13 @@ def main():
     print(f"paper color: {paper}")
 
     for c in crops:
+        if "xref" in c:
+            img = extract_embedded(doc, c["xref"])
+            bbox = img.getchannel("A").getbbox() or (0, 0, img.width, img.height)
+            out = os.path.join(outdir, c["name"] + ".png")
+            img.crop(bbox).save(out)
+            print(f"  {c['name']}.png {bbox[2] - bbox[0]}x{bbox[3] - bbox[1]} (xref {c['xref']})")
+            continue
         dpi = c.get("dpi", 300)
         tol = c.get("tol", 26)
         minspeck = c.get("minspeck", 200)

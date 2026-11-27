@@ -1,0 +1,15 @@
+{
+  "paper_sample": { "page": 4, "at": [250, 230] },
+  "crops": [
+    { "page": 4, "rect": [129, 179, 161, 210], "name": "season", "dpi": 400, "tol": 30, "minspeck": 200 },
+    { "page": 4, "rect": [304, 179, 335, 210], "name": "triskel", "dpi": 400, "tol": 30, "minspeck": 200 },
+    { "page": 4, "rect": [392.6, 215.7, 401.2, 233.2], "name": "triskel-mark", "dpi": 600, "tol": 30, "minspeck": 100 },
+    { "page": 4, "rect": [216.8, 260.2, 231.5, 277.8], "name": "action", "dpi": 400, "tol": 30, "minspeck": 100 },
+    { "page": 4, "rect": [274.8, 260.0, 289.6, 277.7], "name": "advantage", "dpi": 400, "tol": 30, "minspeck": 100 },
+    { "page": 4, "rect": [341.9, 260.2, 356.7, 277.8], "name": "epic-tale", "dpi": 400, "tol": 30, "minspeck": 100 },
+    { "page": 4, "rect": [474.6, 697.2, 493.3, 715.8], "name": "build", "dpi": 400, "tol": 30, "minspeck": 200 },
+    { "page": 4, "rect": [517.2, 697.2, 535.8, 715.8], "name": "move", "dpi": 400, "tol": 30, "minspeck": 200 },
+    { "page": 4, "rect": [559.7, 697.2, 578.4, 715.8], "name": "recruit", "dpi": 400, "tol": 30, "minspeck": 200 },
+    { "page": 4, "rect": [464.8, 735.4, 483.5, 754.1], "name": "clash", "dpi": 400, "tol": 30, "minspeck": 200 }
+  ]
+}

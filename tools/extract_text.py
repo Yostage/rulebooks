@@ -19,7 +19,7 @@ import argparse
 import sys
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf  # PyMuPDF
 except ImportError:
     sys.exit("PyMuPDF not installed. Run: python -m pip install PyMuPDF")
 
@@ -40,7 +40,7 @@ def main():
             f"run `git lfs checkout {args.pdf}`."
         )
 
-    doc = fitz.open(args.pdf)
+    doc = pymupdf.open(args.pdf)
     parts = []
     for pno in range(doc.page_count):
         page = doc[pno]

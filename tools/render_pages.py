@@ -12,7 +12,7 @@ import os
 import sys
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf  # PyMuPDF
 except ImportError:
     sys.exit("PyMuPDF not installed. Run: python -m pip install PyMuPDF")
 
@@ -26,7 +26,7 @@ def main():
 
     outdir = os.path.abspath(args.outdir)
     os.makedirs(outdir, exist_ok=True)
-    doc = fitz.open(args.pdf)
+    doc = pymupdf.open(args.pdf)
     print(f"{doc.page_count} pages @ {args.dpi} dpi -> {outdir}")
     for pno in range(doc.page_count):
         pix = doc[pno].get_pixmap(dpi=args.dpi)

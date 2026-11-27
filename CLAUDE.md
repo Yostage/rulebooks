@@ -39,7 +39,7 @@ Mobile-friendly, multi-game board-game rules site. Static, **no build step**, de
 - The **PowerShell tool wedges** sometimes (returns exit 1 for everything, even trivial commands). Workaround: drive PowerShell from the **Bash tool** via `powershell.exe -NoProfile -Command "..."`.
 - **Screenshots:** `~/.claude/skills/screenshot/scripts/Save-Screenshot.ps1`. `-PrimaryMonitor` is more reliable than `-ProcessName chrome -BringToFront` (focus often grabs the wrong Chrome window). Start a local server with `python -m http.server 8765` and open `http://localhost:8765/#/...`.
 - `gh api` paths: in Git Bash, drop the leading slash or set `MSYS_NO_PATHCONV=1` (else the path gets rewritten to a filesystem path).
-- **Python launcher:** `python` is not on the Bash PATH (Microsoft Store stub) — use `py` (3.14, has PyMuPDF + Pillow).
+- **Python launcher:** `python` is not on the Bash PATH (Microsoft Store stub) — use `py` (default 3.15; PyMuPDF 1.28 + Pillow 13 installed). Tools `import pymupdf` (the old `fitz` name is deprecated). If `py` gets bumped to a new version, `py -m pip install pymupdf pillow` again.
 
 ## Don't-index / anti-scrape posture (keep it)
 The site reproduces copyrighted rulebook text for reference. In place:

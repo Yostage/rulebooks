@@ -4,7 +4,7 @@
 Usage:
     py tools/extract_icons.py <input.pdf> <crops.json> <output_dir>
 
-Requires PyMuPDF + Pillow. (Don't build crops with fitz.Pixmap copy tricks —
+Requires PyMuPDF + Pillow. (Don't build crops with pymupdf.Pixmap copy tricks —
 PyMuPDF's pixmap-copy constructor corrupts output; Pillow is the reliable path.)
 
 crops.json is a list of crop specs (see tools/crops/*.json for examples):
@@ -32,7 +32,7 @@ import os
 import sys
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf  # PyMuPDF
 except ImportError:
     sys.exit("PyMuPDF not installed. Run: py -m pip install PyMuPDF")
 try:
@@ -69,7 +69,7 @@ def main():
     if len(sys.argv) != 4:
         sys.exit(__doc__)
     pdf_path, crops_path, outdir = sys.argv[1:4]
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     os.makedirs(outdir, exist_ok=True)
 
     with open(crops_path, encoding="utf-8") as f:
@@ -78,12 +78,12 @@ def main():
     if isinstance(spec, dict) and "paper_sample" in spec:
         ps = spec["paper_sample"]
         pp = doc[ps["page"] - 1].get_pixmap(
-            clip=fitz.Rect(ps["at"][0], ps["at"][1], ps["at"][0] + 2, ps["at"][1] + 2), dpi=72)
+            clip=pymupdf.Rect(ps["at"][0], ps["at"][1], ps["at"][0] + 2, ps["at"][1] + 2), dpi=72)
         paper = pp.pixel(1, 1)[:3]
     else:
         pr = doc[crops[0]["page"] - 1].rect
         pp = doc[crops[0]["page"] - 1].get_pixmap(
-            clip=fitz.Rect(pr.width / 2 - 1, 4, pr.width / 2 + 1, 6), dpi=72)
+            clip=pymupdf.Rect(pr.width / 2 - 1, 4, pr.width / 2 + 1, 6), dpi=72)
         paper = pp.pixel(1, 1)[:3]
     print(f"paper color: {paper}")
 
@@ -91,7 +91,7 @@ def main():
         dpi = c.get("dpi", 300)
         tol = c.get("tol", 26)
         minspeck = c.get("minspeck", 200)
-        pix = doc[c["page"] - 1].get_pixmap(clip=fitz.Rect(*c["rect"]), dpi=dpi)
+        pix = doc[c["page"] - 1].get_pixmap(clip=pymupdf.Rect(*c["rect"]), dpi=dpi)
         img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples).convert("RGBA")
         px = img.load()
         for y in range(img.height):

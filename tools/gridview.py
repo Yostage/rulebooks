@@ -8,7 +8,7 @@ Coordinates are in PDF points (same space as tools/crops/*.json rects).
 Grid lines every --step points; labels every 5*step along the edges.
 """
 import sys
-import fitz
+import pymupdf  # PyMuPDF
 from PIL import Image, ImageDraw
 
 
@@ -24,7 +24,7 @@ def main():
     i = 3
     while i < len(args):
         if args[i] == "--clip":
-            clip = fitz.Rect(*(float(v) for v in args[i + 1:i + 5]))
+            clip = pymupdf.Rect(*(float(v) for v in args[i + 1:i + 5]))
             i += 5
         elif args[i] == "--dpi":
             dpi = int(args[i + 1]); i += 2
@@ -33,12 +33,12 @@ def main():
         else:
             print("unknown arg", args[i]); sys.exit(1)
 
-    doc = fitz.open(pdf)
+    doc = pymupdf.open(pdf)
     page = doc[pageno - 1]
     if clip is None:
         clip = page.rect
     zoom = dpi / 72.0
-    pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip)
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), clip=clip)
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
     d = ImageDraw.Draw(img)
 

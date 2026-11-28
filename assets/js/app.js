@@ -420,6 +420,10 @@
   function parseHash() {
     var raw = (location.hash || "#/").replace(/^#\/?/, "");
     var parts = raw.split("/").filter(Boolean);
+    if (parts[0] === "cotow") { // old id; keep existing links working
+      parts[0] = "citow";
+      history.replaceState(null, "", "#/" + parts.join("/"));
+    }
     return { gameId: parts[0] || null, sectionId: parts[1] || null };
   }
 

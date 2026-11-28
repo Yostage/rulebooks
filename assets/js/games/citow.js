@@ -9,14 +9,14 @@
    p, h, ul, ol, steps, dl, table, note, example, faq, icons, divider */
 
 Rulebooks.register({
-  id: "cotow",
+  id: "citow",
   title: "Chaos in the Old World",
   fullTitle: "Chaos in the Old World",
   tagline: "The Ruinous Powers vie to corrupt the Old World, for 3–5 players",
   accent: "#6a3d9a",
   theme: { "--accent-ink": "#482868" },
   cover: "✷",
-  imgBase: "assets/img/cotow/",
+  imgBase: "assets/img/citow/",
   glyphs: {
     khorne: "khorne.png",
     nurgle: "nurgle.png",
@@ -62,7 +62,7 @@ Rulebooks.register({
             ] },
             { t: "p", html: "Each player takes the role of one Ruinous Power (also called a Chaos Power, a Power, or a god), fighting to corrupt, dominate, or destroy the Old World." },
             { t: "note", variant: "golden", title: "Two roads to victory", text: "• <strong>Victory points.</strong> All four Powers score VP for corrupting and dominating the regions of the Old World. If any Power has <strong>50 VP</strong> at the end of a round, the game ends.<br>• <strong>Threat dial.</strong> Each Power has its own way of imposing its Threat on the Old World — Khorne kills, Tzeentch infests regions of magic and warpstone, and so on. Each Power advances its dial (one unit of advancement is a <strong>tick</strong>); turn it far enough and you win." },
-            { t: "note", variant: "warn", title: "The Old World can win", text: "If no Power has won by the time the Old World deck runs out, the Old World is the victor and <strong>all four Ruinous Powers lose</strong>. See <a href=\"#/cotow/game-end\">Check for Game End</a>." },
+            { t: "note", variant: "warn", title: "The Old World can win", text: "If no Power has won by the time the Old World deck runs out, the Old World is the victor and <strong>all four Ruinous Powers lose</strong>. See <a href=\"#/citow/game-end\">Check for Game End</a>." },
           ],
         },
         {
@@ -76,7 +76,7 @@ Rulebooks.register({
               "196 cardboard tokens: 4 power markers, 4 victory point markers, 16 dial advancement counters, 116 corruption tokens (29 per Power), and 56 Old World tokens (6 Event, 4 Hero, 6 Noble, 20 Peasant, 6 Skaven, 14 Warpstone)",
               "149 cards: 96 Chaos cards (24 per Power), 20 upgrade cards (5 per Power), 5 ruination cards, 28 Old World cards",
               "5 dice",
-              "45 plastic followers (see <a href=\"#/cotow/followers\">Followers</a>)",
+              "45 plastic followers (see <a href=\"#/citow/followers\">Followers</a>)",
             ] },
             { t: "note", variant: "note", title: "Attaching the Threat dials", text: "Before your first game, push one half of a connector pair through the board and the other through the dial, then press the halves together. Once attached, don't remove the dials. Put them in the right places: <strong>Khorne on top, Nurgle to the right, Tzeentch on the bottom, Slaanesh to the left</strong>." },
             { t: "h", text: "Unlimited supplies" },
@@ -135,7 +135,7 @@ Rulebooks.register({
           summary: "Chaos, upgrade, Old World, and ruination cards; corruption and Old World tokens.",
           blocks: [
             { t: "dl", items: [
-              { term: "Chaos cards", def: "Each Power has its own 24-card deck that only that player uses, to dominate regions and carry out special activities. See <a href=\"#/cotow/chaos-cards\">Playing Chaos Cards</a>." },
+              { term: "Chaos cards", def: "Each Power has its own 24-card deck that only that player uses, to dominate regions and carry out special activities. See <a href=\"#/citow/chaos-cards\">Playing Chaos Cards</a>." },
               { term: "Upgrade cards", def: "Each Power has five: two <strong>Chaos Power upgrades</strong> (improving the Power's abilities) and three <strong>follower upgrades</strong> (improving follower statistics). Both sides look the same." },
               { term: "Old World cards", def: "Things that happen in the Old World; most spawn and move Old World tokens. Only some are used each game, depending on player count." },
               { term: "Ruination cards", def: "Mark regions the Powers have collectively ruined. Each shows its <strong>order number</strong> (1 is used first), the VP each <strong>ruiner</strong> scores, and a table of first- and second-place VP for each region." },
@@ -145,7 +145,7 @@ Rulebooks.register({
             { t: "p", html: "Influences that come from the Old World itself rather than from the Powers:" },
             { t: "icons", items: [
               { img: "event.png", term: "Event", def: "No effect of its own; marks regions affected by the persistent effects of certain Old World cards. If no card on the Old World track defines it, it stays in place but does nothing until a new card does." },
-              { img: "hero.png", term: "Hero", def: "The mightiest denizens of the Old World. In the end phase, the highest-Threat Power with figures in its region must remove one of them (see <a href=\"#/cotow/end-phase\">End Phase</a>)." },
+              { img: "hero.png", term: "Hero", def: "The mightiest denizens of the Old World. In the end phase, the highest-Threat Power with figures in its region must remove one of them (see <a href=\"#/citow/end-phase\">End Phase</a>)." },
               { img: "noble.png", term: "Noble", def: "The Old World's rulers. Each increases its region's <strong>Conquest Value</strong> by 1 (Resistance is unaffected)." },
               { img: "peasant.png", term: "Peasant", def: "Common folk. No effect of its own, but a legal target in battle; some Old World cards reward players who have claimed Peasants." },
               { img: "skaven.png", term: "Skaven", def: "The secretive rat-men. Each decreases its region's <strong>Resistance</strong> by 1 (Conquest Value is unaffected)." },
@@ -193,7 +193,7 @@ Rulebooks.register({
               { n: "4", title: "Place power & VP markers", html: "Put your power marker on the highlighted space of your power point track, and your VP marker on the <strong>0</strong> space of the VP track." },
               { n: "5", title: "Common tokens, dice, ruination cards", html: "Sort the dial advancement counters and Old World tokens into piles by type within reach of all players, along with the dice. Stack the ruination cards in order — <strong>1 on top, 5 on the bottom</strong> — on their board space." },
               { n: "6", title: "Create the Old World deck", html: "Shuffle all Old World cards and deal a facedown deck of <strong>7 cards (4 players)</strong> or <strong>8 cards (3 players)</strong> onto its board space. Return the rest to the box unseen." },
-              { n: "7", title: "Starting Old World tokens", html: "Mix together <strong>2 Noble, 3 Warpstone, and 4 Peasant</strong> tokens. Draw them randomly one at a time and place one in each region, in standard <a href=\"#/cotow/region-order\">region order</a>, so every region gets exactly one." },
+              { n: "7", title: "Starting Old World tokens", html: "Mix together <strong>2 Noble, 3 Warpstone, and 4 Peasant</strong> tokens. Draw them randomly one at a time and place one in each region, in standard <a href=\"#/citow/region-order\">region order</a>, so every region gets exactly one." },
               { n: "8", title: "Shuffle & draw Chaos cards", html: "Each player shuffles their Chaos cards into a deck, draws a hand of <strong>3</strong>, and keeps the deck near their Power sheet." },
             ] },
             { t: "p", html: "Play begins with the first round's Old World phase." },
@@ -214,14 +214,14 @@ Rulebooks.register({
           blocks: [
             { t: "p", html: "The game is played in rounds. Each round has six phases, always in this order:" },
             { t: "ol", items: [
-              "<a href=\"#/cotow/old-world-phase\">Old World phase</a>",
-              "<a href=\"#/cotow/draw-phase\">Draw phase</a>",
-              "<a href=\"#/cotow/summoning\">Summoning phase</a>",
-              "<a href=\"#/cotow/battle\">Battle phase</a>",
-              "<a href=\"#/cotow/corruption\">Corruption phase</a> (domination step, then corruption step)",
-              "<a href=\"#/cotow/end-phase\">End phase</a> (six steps)",
+              "<a href=\"#/citow/old-world-phase\">Old World phase</a>",
+              "<a href=\"#/citow/draw-phase\">Draw phase</a>",
+              "<a href=\"#/citow/summoning\">Summoning phase</a>",
+              "<a href=\"#/citow/battle\">Battle phase</a>",
+              "<a href=\"#/citow/corruption\">Corruption phase</a> (domination step, then corruption step)",
+              "<a href=\"#/citow/end-phase\">End phase</a> (six steps)",
             ] },
-            { t: "note", variant: "golden", title: "Power order", text: "Whenever the Powers' actions depend on each other, players act in Power order: <strong>Khorne, Nurgle, Tzeentch, Slaanesh</strong> — clockwise from the top, the same order as the dials on the board. With the expansion, <a href=\"#/cotow/horned-rat\">the Horned Rat</a> acts fifth." },
+            { t: "note", variant: "golden", title: "Power order", text: "Whenever the Powers' actions depend on each other, players act in Power order: <strong>Khorne, Nurgle, Tzeentch, Slaanesh</strong> — clockwise from the top, the same order as the dials on the board. With the expansion, <a href=\"#/citow/horned-rat\">the Horned Rat</a> acts fifth." },
           ],
         },
         {
@@ -235,7 +235,7 @@ Rulebooks.register({
             { t: "h", text: ":comet: The Twin-tailed Comet" },
             { t: "p", html: "Some Old World cards bear the Twin-tailed Comet icon near their title. When a card is played that says \"Remove any Old World cards bearing the Twin-tailed Comet icon from the Old World track,\" remove those cards (to the box) <strong>before</strong> the new card is added to the track. They stop affecting the game, regardless of any Event tokens left on the board." },
             { t: "example", text: "\"Greenskins Invade\" (with the comet) is in space 1 and \"Warpstone Discovery\" in space 2. \"Norse Reavers\" is drawn, which removes comet cards, so \"Greenskins Invade\" goes back to the box, leaving space 1 empty. The rest of \"Norse Reavers\" is carried out, then it's added to space 1. Since space 1 was empty, nothing is pushed along: \"Warpstone Discovery\" stays in space 2." },
-            { t: "p", html: "See <a href=\"#/cotow/old-world-cards\">Old World Cards</a> for immediate vs. persistent effects." },
+            { t: "p", html: "See <a href=\"#/citow/old-world-cards\">Old World Cards</a> for immediate vs. persistent effects." },
           ],
         },
         {
@@ -284,7 +284,7 @@ Rulebooks.register({
               { term: "Title", def: "The card's name." },
               { term: "Cost", def: "The power points to play it (sometimes modified by other effects). It is also what the card adds to your <strong>domination value</strong> in its region — and that is never modified." },
               { term: "Effect", def: "The card's text effect. \"You\" always means the player who played it." },
-              { term: ":magic: Magic symbol", def: "If present, the card adds one magic symbol to its region while it's there. See <a href=\"#/cotow/magic-symbols\">Magic Symbols</a>." },
+              { term: ":magic: Magic symbol", def: "If present, the card adds one magic symbol to its region while it's there. See <a href=\"#/citow/magic-symbols\">Magic Symbols</a>." },
             ] },
             { t: "h", text: "How effects work" },
             { t: "ul", items: [
@@ -304,7 +304,7 @@ Rulebooks.register({
           title: "4. Battle Phase",
           summary: "Roll attack dice region by region; 4+ hits, 6s explode.",
           blocks: [
-            { t: "p", html: "Followers fight each other and Peasant tokens. Resolve battle region by region in standard <a href=\"#/cotow/region-order\">region order</a>, in every region where at least one player is entitled to roll battle dice (from figures' attack values <em>or</em> card effects) and has at least one eligible target (enemy figures or Peasant tokens)." },
+            { t: "p", html: "Followers fight each other and Peasant tokens. Resolve battle region by region in standard <a href=\"#/citow/region-order\">region order</a>, in every region where at least one player is entitled to roll battle dice (from figures' attack values <em>or</em> card effects) and has at least one eligible target (enemy figures or Peasant tokens)." },
             { t: "p", html: "In each region, players act in Power order. Each player:" },
             { t: "ol", items: [
               "Rolls their battle dice, plus any extra dice from explosions.",
@@ -338,7 +338,7 @@ Rulebooks.register({
           title: "5. Corruption Phase",
           summary: "Domination step, then corruption step and ruination.",
           blocks: [
-            { t: "p", html: "Two steps, each resolved region by region in standard <a href=\"#/cotow/region-order\">region order</a>: first <strong>domination</strong>, then <strong>corruption</strong>." },
+            { t: "p", html: "Two steps, each resolved region by region in standard <a href=\"#/citow/region-order\">region order</a>: first <strong>domination</strong>, then <strong>corruption</strong>." },
             { t: "h", text: "Domination step" },
             { t: "note", variant: "golden", title: "Domination value", text: "<strong>Sum of your Chaos card costs in the region + number of your figures there</strong>" },
             { t: "ul", items: [
@@ -373,7 +373,7 @@ Rulebooks.register({
               { n: "3", title: "Resolve Old World cards", html: "Resolve effects on the Old World track that begin \"When Old World cards are resolved…\" — the card in space 1 before space 2." },
               { n: "4", title: "Score ruined regions", html: "For each ruination card placed this round (still faceup), in region order: the player with the <strong>most</strong> corruption tokens there scores the region's \"first\" value; the player with the <strong>second-most</strong> scores the \"second\" value. Then flip the ruination card facedown — the region is permanently ruined — and clear all its corruption tokens. (See ties below.)" },
               { n: "5", title: "Advance Threat dials", html: "Each player with at least one :dial-counter: counter on their dial advances it <strong>one tick</strong> and carries out the instruction revealed. The player with the <strong>most</strong> counters advances <strong>one more tick</strong> (no bonus if tied for most). Then return all counters to the stockpile." },
-              { n: "6", title: "Check for game end", html: "See <a href=\"#/cotow/game-end\">Check for Game End</a>." },
+              { n: "6", title: "Check for game end", html: "See <a href=\"#/citow/game-end\">Check for Game End</a>." },
             ] },
             { t: "h", text: "Ruin scoring ties" },
             { t: "ul", items: [
@@ -430,11 +430,11 @@ Rulebooks.register({
               { term: "Draw X Chaos Cards", def: "Draw that many cards from your deck." },
               { term: "Place X Nobles / Warpstone", def: "Place that many Noble or Warpstone tokens from the stockpile in any region(s)." },
               { term: "[Power] Start", def: "Marks where the dial begins. No effect." },
-              { term: "[Power] Victory!", def: "That Power wins, subject to ties (see <a href=\"#/cotow/game-end\">Check for Game End</a>)." },
+              { term: "[Power] Victory!", def: "That Power wins, subject to ties (see <a href=\"#/citow/game-end\">Check for Game End</a>)." },
               { term: "Remove X Corruption", def: "Remove that many corruption tokens of any Power(s) from the board." },
               { term: "Remove X Old World Tokens", def: "Remove that many Old World tokens of any type(s) from the board." },
               { term: "Score X VP", def: "Score that many victory points." },
-              { term: "Upgrade Card", def: "Put one of your not-yet-used upgrade cards into play (see <a href=\"#/cotow/upgrades\">Upgrade Cards</a>)." },
+              { term: "Upgrade Card", def: "Put one of your not-yet-used upgrade cards into play (see <a href=\"#/citow/upgrades\">Upgrade Cards</a>)." },
             ] },
           ],
         },
@@ -723,7 +723,7 @@ Rulebooks.register({
               { q: "Can a ruined region be chosen for Old World card effects?", a: "No. Ruined regions aren't valid places for Old World tokens. If a token must be placed and there's no valid region, discard it." },
             ] },
             { t: "h", text: "Horned Rat expansion" },
-            { t: "note", variant: "note", title: "Expansion content", text: "These rulings cover <a href=\"#/cotow/horned-rat\">The Horned Rat</a> expansion. The two marked <strong>(applies to the base game)</strong> are folded into the base rules too." },
+            { t: "note", variant: "note", title: "Expansion content", text: "These rulings cover <a href=\"#/citow/horned-rat\">The Horned Rat</a> expansion. The two marked <strong>(applies to the base game)</strong> are folded into the base rules too." },
             { t: "faq", items: [
               { q: "Erratum: Nurgle's <em>Filth</em>", a: "Should read: \"When you play this card, remove one opponent's corruption token from this region. Then place one of your corruption tokens in this region.\"" },
               { q: "How big is the Old World deck with the Horned Rat?", a: "Regardless of the Horned Rat: 8 cards with 3 players, 7 with 4 players, 7 with 5 players." },
